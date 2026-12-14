@@ -30,6 +30,8 @@ ChrootDirectory %h
 # VERBOSE logs the key fingerprint on public key logins
 LogLevel VERBOSE
 
-# Algorithms pinned to the OpenSSH 9.9 defaults so older clients keep working: 10.0 dropped the diffie-hellman-* KEX
-KexAlgorithms sntrup761x25519-sha512,sntrup761x25519-sha512@openssh.com,mlkem768x25519-sha256,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp256,ecdh-sha2-nistp384,ecdh-sha2-nistp521,diffie-hellman-group-exchange-sha256,diffie-hellman-group16-sha512,diffie-hellman-group18-sha512,diffie-hellman-group14-sha256
-Ciphers chacha20-poly1305@openssh.com,aes128-ctr,aes192-ctr,aes256-ctr,aes128-gcm@openssh.com,aes256-gcm@openssh.com
+# OpenSSH defaults minus the weaker entries ("-" removes from the default set, so new defaults still apply):
+# post-quantum hybrid or curve25519 KEX, AEAD ciphers, encrypt-then-MAC with SHA-2 or umac-128
+KexAlgorithms -ecdh-sha2-*
+Ciphers -aes*-ctr
+MACs -*sha1*,umac-64*,umac-128@openssh.com,hmac-sha2-256,hmac-sha2-512

@@ -20,9 +20,9 @@ Debian `trixie-slim` + `openssh-server`, nothing else: no fail2ban, no syslog, n
 no custom code beyond a 30-line entrypoint. Brute-force protection comes from sshd itself
 (`PerSourcePenalties`, OpenSSH ≥ 9.8).
 
-`users.conf` follows the [atmoz/sftp](https://github.com/atmoz/sftp) format and the crypto
-algorithms are pinned to the OpenSSH 9.9 defaults, so existing clients
-keep working.
+`users.conf` follows the [atmoz/sftp](https://github.com/atmoz/sftp) format. The crypto
+algorithms are the OpenSSH defaults minus the weaker ones: post-quantum hybrid or curve25519
+key exchange, AEAD ciphers only.
 
 ## Image
 
@@ -92,8 +92,10 @@ owned by root or is writable by group/others, so **mount the shares below it**, 
 - Dead connections are dropped after 10 minutes without answer (`ClientAlive*`).
 - Built-in `HEALTHCHECK` (sshd listening on port 22, read from `/proc/net/tcp`): no probe
   connection, so monitoring never pollutes the logs or trips the brute-force protection.
-- `KexAlgorithms` and `Ciphers` are pinned to the OpenSSH 9.9 defaults. OpenSSH 10 dropped the
-  `diffie-hellman-*` key exchanges, which older clients may still need.
+- Algorithms follow the OpenSSH defaults with the weaker entries removed: no `ecdh-sha2-*`
+  key exchange, no `aes*-ctr` cipher, encrypt-then-MAC only, no SHA-1. Clients need
+  `mlkem768x25519-sha256`, `sntrup761x25519-sha512` or `curve25519-sha256`, and
+  `chacha20-poly1305` or AES-GCM (any OpenSSH since 6.5).
 - The container only needs `SETUID`, `SETGID`, `SYS_CHROOT` and `CHOWN`: drop everything else
   and add `--security-opt no-new-privileges`, as in the quick start.
 - Prefer public keys over passwords when the clients allow it, and mount `/config` read-only
