@@ -30,7 +30,8 @@ Serveur SFTP seul (OpenSSH sur Debian `trixie-slim`), un chroot par utilisateur,
 ## Contraintes
 
 - **Dépôt public : aucune donnée personnelle ici** (pas de prénoms, de noms de machines, d'adresses, de noms de produits ou de conteneurs tiers). Le contexte d'exploitation reste hors du dépôt.
-- Les clients existants ne doivent jamais avoir à être reconfigurés : ne pas toucher au format `users.conf` ni aux `KexAlgorithms`/`Ciphers` figés (OpenSSH 10 a retiré les KEX `diffie-hellman-*`).
+- Les clients existants ne doivent jamais avoir à être reconfigurés : ne pas toucher au format `users.conf`.
+- Algorithmes : valeurs par défaut d'OpenSSH moins le faible, en syntaxe soustractive (`-…`) pour suivre les nouveaux défauts. Il reste KEX PQ hybride ou curve25519, chiffrement AEAD (chacha20-poly1305, AES-GCM) et MAC ETM sans SHA-1. La clé d'hôte RSA reste servie.
 - Le home chrooté doit appartenir à root et ne pas être modifiable par les autres : les partages se montent en dessous.
 
 ## Test local
