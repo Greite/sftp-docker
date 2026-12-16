@@ -1,6 +1,6 @@
 # Dependabot opens the security updates of every ecosystem (repository setting)
-# and the version updates of GitHub Actions. Renovate (.github/renovate.json)
-# handles every other version update.
+# and the version updates of GitHub Actions. The Debian base image and its
+# packages are tracked by the build workflow, which rebuilds when they move.
 version: 2
 updates:
   - package-ecosystem: github-actions
